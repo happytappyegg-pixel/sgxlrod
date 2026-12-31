@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A Valentine's love letter for my kanlungan.">
+    <title>SGxLR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fleur+De+Leah&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Elsie+Swash+Caps:wght@400;900&family=Sen:wght@400..800&display=swap" rel="stylesheet">  </head>
+  <body>
+      <main class="polka-parallax">
+        <div class="letter-wrapper">
+          <div class="letter">
+            <div class="audio-player" aria-label="Audio player">
+              <button class="audio-play" type="button" aria-label="Para sa'yo">▶</button>
+              <div class="audio-details">
+                <div class="audio-title-row">
+                  <span class="audio-title">Para sa Iyo</span>
+                  <span class="audio-time">0:00 / 0:00</span>
+                </div>
+                <input class="audio-progress" type="range" min="0" max="100" value="0" step="any" aria-label="Audio progress">
+              </div>
+              <audio class="love-audio" preload="metadata">
+                <source src="mahalko.wav" type="audio/wav">
+              </audio>
+            </div>
+            <p class="cursive">To my kanlungan,</p>
+            <p class="body" style="text-indent: 1em;">I will start again and again by saying— wala talaga mga salita na maka-describe kung gaano kita kamahal. Bagong taon na pala, pero parang ilang taon na tayong nagmamahal.</p>
+            <p class="body">Honestly, I still can't grasp the idea that it's a new year na pala, with you na talagaaa (na walang iyakan teehee). Looking back nung last year, mejo down ang paraan na salubungin ang 2026 no? I really don't know how to deal with you at all, so it seems like bittersweet ang start ko kasi nalaman ko nun na you weren't honest with me. Pero alam mo ba baby, kahit ganun ang simula ng 2026 ko, I still felt that sense of hope na at least maging masaya ako. And, I was. You were honestly my biggest plot twist nung 2026. I didn't expect at all na ikaw talaga ang makakasama ko sa buong taon. Sampalin ko sana ang sarili ko, pero totoo talaga na hindi yun isang panaginip lang.</p>
+            <p class="body">2026 was filled with so much love and growth. I learned so much about love, in which you taught me that I can love once again without and fear.  You taught me to love without hesitation. Alam mo baby, I became a bit more avoidant dahil sa mga nangyari sa akin noon that led me to push myself away. Pero, tinulakan mo ako—you freed me from my own chains of doubt and hesitation.</p>
+            <p class="body">Because of that, I learned how to love you even more.</p>
+            <p class="body">I saw my future in your eyes, and I wanted to keep it. From the morning/lunch meetings to our gimmiks, I have enjoyed every single moment kasi ikaw ang kasama ko. Throughout the course of the year, we started to learn about each other's habits, beliefs, and interests that shape us. I really appreciated the fact that despite our differences in interests, we still loved each other like there is no barrier; as love transcends all.</p>
+            <p class="body">Kahit na marami tayo mga disagreements and misunderstandings, we still managed to find our way back to each other, strengthening our love. I am so happy that we managed to adapt and overcome all of these challenges baby.</p>
+            <p class="body">Sa pagsulat ko, nararamdaman ko na sa sobrang dami kong sinasabi, mauubos na ata ang mga salita ko. Sana nga, may salita na stronger than love—pero wala naman. </p>
+            <p class="body">Kaya, I would like to use another word. It may sound far-flung, pero parang ito nalang talaga ang madescribe ko sa iyo.</p>
+            <p class="body"><b>"Kanlungan"</b></p>
+            <p class="body">Familiar? Well, I have used this word multiple times across my social media platforms. From my Spotify playlist name to my IG bio—it encloses everything that I have seen, felt, and realized from you. Kanlungan simply means "home"; it describes a certain place or person wherein you continuously return back to.</p>
+            <p class="body">At ikaw? Ikaw ang aking kanlungan. Ang tangi kong babalikan. I'm so blessed and thankful that this year, I finally found my home. I am grateful for everything that we have shared, and for your entire existence. It is cliche, but I am glad that I found you out of 8 billion people. God really does miracles, as I found you.</p>
+            <p class="body">My home. <br> My home isn't perfect. <br> My home isn't always sturdy. <br> My home is still under construction. <br> And I will still stay under its roof. </p>
+            <p class="body">I hope that for the years to come, we will build our own home. For us to be together in solitude. And I promise, to stay with you—forever. I do not want to dwell much on my own shortcomings or your own shortcomings. Starting today, we will look towards a better tomorrow.</p>
+            <p class="body">You're my forever, aking kanlungan. Thank you for the many memories this 2026, let us look towards 2027 with much love. </p>
+            <p class="body">At kahit na bagong taon, I will still love you the same and even more. </p>
+            <p class="body">Dadalhin ko pa rin sa iyo ang mga salitang mapagmahal upang matandaan lamang mo ang iyong halaga—</p>
+            <p class="body">I love you <br> I am proud of you <br> I will be with you <br> My love for you is always true <br> I will stay with you <br> I am thankful for everything you have done <br> I want you, and only you. </p>
+          </div>
+      </div>
+      <div class="clearfix"></div>
+    </main>
+
+    <script>
+      const loveAudio = document.querySelector('.love-audio');
+      const audioPlay = document.querySelector('.audio-play');
+      const audioProgress = document.querySelector('.audio-progress');
+      const audioTime = document.querySelector('.audio-time');
+      let progressAnimationFrame;
+
+      const formatTime = (seconds) => {
+        if (!Number.isFinite(seconds)) return '0:00';
+        const minutes = Math.floor(seconds / 60);
+        const remainder = Math.floor(seconds % 60);
+        return `${minutes}:${remainder.toString().padStart(2, '0')}`;
+      };
+
+      audioPlay.addEventListener('click', async () => {
+        if (loveAudio.paused) {
+          try {
+            await loveAudio.play();
+          } catch (error) {
+            audioTime.textContent = 'Song unavailable';
+          }
+        } else {
+          loveAudio.pause();
+        }
+      });
+
+      loveAudio.addEventListener('play', () => {
+        audioPlay.textContent = '❚❚';
+        audioPlay.setAttribute('aria-label', 'Pause our song');
+        const updateProgress = () => {
+          audioProgress.value = loveAudio.currentTime;
+          audioTime.textContent = `${formatTime(loveAudio.currentTime)} / ${formatTime(loveAudio.duration)}`;
+          if (!loveAudio.paused && !loveAudio.ended) {
+            progressAnimationFrame = requestAnimationFrame(updateProgress);
+          }
+        };
+        cancelAnimationFrame(progressAnimationFrame);
+        updateProgress();
+      });
+
+      loveAudio.addEventListener('pause', () => {
+        audioPlay.textContent = '▶';
+        audioPlay.setAttribute('aria-label', 'Play our song');
+        cancelAnimationFrame(progressAnimationFrame);
+      });
+
+      loveAudio.addEventListener('loadedmetadata', () => {
+        audioProgress.max = loveAudio.duration || 100;
+        audioTime.textContent = `0:00 / ${formatTime(loveAudio.duration)}`;
+      });
+
+      loveAudio.addEventListener('timeupdate', () => {
+        audioProgress.value = loveAudio.currentTime;
+        audioTime.textContent = `${formatTime(loveAudio.currentTime)} / ${formatTime(loveAudio.duration)}`;
+      });
+
+      audioProgress.addEventListener('input', () => {
+        loveAudio.currentTime = Number(audioProgress.value);
+        audioTime.textContent = `${formatTime(loveAudio.currentTime)} / ${formatTime(loveAudio.duration)}`;
+      });
+
+      loveAudio.addEventListener('ended', () => {
+        loveAudio.currentTime = 0;
+        audioProgress.value = 0;
+      });
+
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let lastSparkle = 0;
+
+        document.addEventListener('pointermove', (event) => {
+          const now = performance.now();
+          if (now - lastSparkle < 55) return;
+          lastSparkle = now;
+
+          const sparkle = document.createElement('span');
+          sparkle.className = 'cursor-heart';
+          sparkle.style.left = `${event.clientX}px`;
+          sparkle.style.top = `${event.clientY}px`;
+          sparkle.style.setProperty('--drift-x', `${(Math.random() - 0.5) * 18 - 50}%`);
+          sparkle.style.setProperty('--drift-y', `${-12 - Math.random() * 22 - 50}%`);
+          sparkle.style.setProperty('--spin', `${Math.round(45 + Math.random() * 180)}deg`);
+
+          const size = 12 + Math.random() * 10;
+          sparkle.style.width = `${size}px`;
+          sparkle.style.height = `${size}px`;
+          document.body.appendChild(sparkle);
+          sparkle.addEventListener('animationend', () => sparkle.remove(), { once: true });
+        });
+      }
+    </script>
+  </body>
+</html>
