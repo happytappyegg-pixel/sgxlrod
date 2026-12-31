@@ -1,0 +1,274 @@
+/* Base layout */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  color: #272940;
+  font-family: "Sen", sans-serif;
+}
+
+.polka-parallax {
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  padding: 1px 16px 48px;
+  background-color: #f7f0e3;
+  background-image:
+    radial-gradient(circle, #87977c68 12px, transparent 13px),
+    radial-gradient(circle, #b860458e 12px, transparent 13px),
+    radial-gradient(circle, #34382f70 12px, transparent 13px);
+  background-size: 90px 90px;
+  background-position: 0 0, 30px 30px, 60px 60px;
+  animation: moveDots 10s linear infinite;
+}
+
+@keyframes moveDots {
+  to {
+    background-position: 90px 90px, 120px 120px, 150px 150px;
+  }
+}
+
+/* Letter: keep every child in normal vertical document flow.
+   The previous display:flex rule made the audio, heading, and paragraphs
+   sit beside one another, which caused the three-column-looking overlap. */
+.letter-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 100%;
+  margin: 2em auto;
+}
+
+.letter {
+  display: block;
+  width: min(100%, 760px);
+  min-width: 0;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 42px);
+  border: 4px solid #81B29A;
+  border-radius: 1em;
+  position: relative;
+  overflow: hidden;
+  background-color: #F4F1DE;
+  box-shadow: 0 8px 34px -4px rgba(0, 0, 0, 0.3);
+  transition: background-color 1.2s ease, box-shadow 1.2s ease;
+}
+
+.letter:hover {
+  background-color: #fffef3;
+  box-shadow: 0 12px 38px -4px rgba(0, 0, 0, 0.25);
+}
+
+.letter > * {
+  max-width: 100%;
+}
+
+.cursive {
+  margin: 0 0 10px;
+  color: #E07A5F;
+  font-family: "Fleur De Leah", cursive;
+  font-size: clamp(42px, 6vw, 55px);
+  line-height: 1.15;
+  transition: color 0.5s ease;
+}
+
+.cursive:hover {
+  color: #b86c58;
+}
+
+.body {
+  margin: 0 0 1.05em;
+  color: #272940;
+  font-family: "Sen", sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  letter-spacing: -0.25px;
+  text-align: justify;
+  overflow-wrap: anywhere;
+  transition: color 0.5s ease-in-out;
+}
+
+.body:hover {
+  color: #696c8b;
+}
+
+.body:last-child {
+  margin-bottom: 0;
+}
+
+/* Audio player stays above the letter and uses the full available content width. */
+.audio-player {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  width: min(100%, 560px);
+  margin: 0 auto 30px;
+  padding: 11px 16px 11px 11px;
+  border: 1px solid rgba(156, 111, 82, 0.16);
+  border-radius: 22px;
+  background: rgba(255, 252, 249, 0.88);
+  box-shadow: 0 8px 22px rgba(95, 61, 48, 0.10);
+  backdrop-filter: blur(8px);
+}
+
+.audio-play {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: #a98b79;
+  box-shadow: 0 5px 14px rgba(120, 82, 62, 0.20);
+  font-size: 17px;
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.audio-play:hover {
+  transform: scale(1.05);
+  background: #967860;
+}
+
+.audio-play:focus-visible {
+  outline: 3px solid rgba(169, 139, 121, 0.35);
+  outline-offset: 3px;
+}
+
+.audio-details {
+  min-width: 0;
+}
+
+.audio-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 7px;
+}
+
+.audio-title {
+  min-width: 0;
+  overflow: hidden;
+  color: #786052;
+  font-family: "Elsie Swash Caps", serif;
+  font-size: 14px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.audio-time {
+  flex: 0 0 auto;
+  color: #9a8171;
+  font-family: "Sen", sans-serif;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.audio-progress {
+  display: block;
+  width: 100%;
+  height: 4px;
+  margin: 0;
+  accent-color: #a98b79;
+  cursor: pointer;
+}
+
+.love-audio {
+  display: none;
+}
+
+/* Floating hearts */
+.cursor-heart {
+  position: fixed;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  z-index: 9999;
+  background: #ffd29c;
+  clip-path: path("M 9 16.5 C 7.5 14.25 0 10.5 0 5.25 C 0 1.8 3.15 0 6 0 C 7.8 0 8.7 1.05 9 2.1 C 9.3 1.05 10.2 0 12 0 C 14.85 0 18 1.8 18 5.25 C 18 10.5 10.5 14.25 9 16.5 Z");
+  filter:
+    drop-shadow(0 0 4px rgba(255, 255, 255, 0.95))
+    drop-shadow(0 0 9px rgba(255, 38, 80, 0.95));
+  animation: heart-fade 850ms cubic-bezier(.16, .75, .35, 1) forwards;
+}
+
+@keyframes heart-fade {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-45deg) scale(0.15);
+  }
+  18% { opacity: 1; }
+  65% { opacity: 0.9; }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift-x), var(--drift-y)) rotate(var(--spin)) scale(1.25);
+  }
+}
+
+@media (max-width: 600px) {
+  .polka-parallax {
+    padding: 1px 10px 28px;
+  }
+
+  .letter-wrapper {
+    margin: 1em auto;
+  }
+
+  .letter {
+    padding: 20px 17px;
+    border-width: 3px;
+  }
+
+  .body {
+    font-size: 0.96rem;
+    line-height: 1.6;
+    text-align: left;
+  }
+
+  .audio-player {
+    width: 100%;
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 10px;
+    padding: 9px 12px 9px 9px;
+  }
+
+  .audio-play {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .polka-parallax {
+    animation: none;
+  }
+
+  .cursor-heart {
+    display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
